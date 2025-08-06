@@ -1,0 +1,46 @@
+@page
+@model ViewDefectsModel
+@{
+    ViewData["Title"] = "View Defects";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">🛠 All Reported Defects</h2>
+
+    @if (Model.Defects.Count == 0)
+    {
+        <div class="alert alert-info">No defects found.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var d in Model.Defects)
+            {
+                <tr>
+                    <td>@d.DefectId</td>
+                    <td>@d.Description</td>
+                    <td>
+                        <span class="badge bg-@(d.Status == "Closed" ? "success" : d.Status == "In Progress" ? "warning text-dark" : "secondary")">
+                            @d.Status
+                        </span>
+                    </td>
+                    <td>@d.SendingDate</td>
+                    <td>
+                        <a href="/EditDefect/@d.DefectId" class="btn btn-sm btn-warning">✏️ Edit</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,0 +1,92 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4 text-center">📝 Register New User</h2>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success">@Model.SuccessMessage</div>
+    }
+
+    <form method="post">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="FirstName" class="form-label">First Name</label>
+                <input asp-for="FirstName" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="LastName" class="form-label">Last Name</label>
+                <input asp-for="LastName" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label">Gender</label>
+            <select asp-for="Gender" class="form-select">
+                <option value="">-- Select Gender --</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Qualification" class="form-label">Qualification</label>
+            <input asp-for="Qualification" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DateOfJoining" class="form-label">Date of Joining</label>
+            <input asp-for="DateOfJoining" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Designation" class="form-label">Designation</label>
+            <input asp-for="Designation" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label">Address</label>
+            <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EmailId" class="form-label">Email</label>
+            <input asp-for="EmailId" type="email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ContactNo" class="form-label">Contact No</label>
+            <input asp-for="ContactNo" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="RoleId" class="form-label">Role ID</label>
+            <input asp-for="RoleId" type="number" class="form-control" />
+        </div>
+
+        <hr />
+        <h5 class="mb-3">🔐 Login Credentials</h5>
+
+        <div class="mb-3">
+            <label asp-for="UserName" class="form-label">Username</label>
+            <input asp-for="UserName" class="form-control" />
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Register</button>
+        <br/>
+        <br/>
+
+        <br/>
+        <br/>
+    </form>
+</div>

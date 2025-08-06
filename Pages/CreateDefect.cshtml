@@ -1,0 +1,48 @@
+﻿@page
+@model CreateDefectModel
+@{
+    ViewData["Title"] = "Report Defect";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <h2 class="mb-4">🐞 Report a New Defect</h2>
+
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="SoftwareId" class="form-label">Software</label>
+            <select asp-for="SoftwareId" class="form-select">
+                @foreach (var s in Model.Softwares)
+                {
+                    <option value="@s.Id">@s.Title</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ModuleId" class="form-label">Module</label>
+            <select asp-for="ModuleId" class="form-select">
+                @foreach (var m in Model.Modules)
+                {
+                    <option value="@m.Id">@m.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DefectTypeId" class="form-label">Defect Type</label>
+            <select asp-for="DefectTypeId" class="form-select">
+                @foreach (var d in Model.DefectTypes)
+                {
+                    <option value="@d.Id">@d.TypeName</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Defect Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Defect</button>
+    </form>
+</div>

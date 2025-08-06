@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model EditDefectModel
+@{
+    ViewData["Title"] = "Edit Defect Status";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4">✏️ Edit Defect Status</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-success">@Model.Message</div>
+    }
+
+    <form method="post">
+        <input type="hidden" asp-for="DefectId" />
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" disabled>@Model.Description</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label">Status</label>
+            <select asp-for="Status" class="form-select">
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Closed</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Status</button>
+        <a href="/ViewDefects" class="btn btn-secondary ms-2">Back</a>
+    </form>
+</div>
